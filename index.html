@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>苗锦文简历项目 | 真实数据看板</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="identity">
+          <p class="eyebrow">Resume Projects</p>
+          <h1>苗锦文</h1>
+          <p>数据开发 · 数据分析 · 实时计算</p>
+        </div>
+        <nav class="nav" aria-label="项目导航">
+          <button class="nav-button active" data-view="overview">项目总览</button>
+          <button class="nav-button" data-view="taobao">淘宝双十一分析</button>
+          <button class="nav-button" data-view="credit">违约贷款预测</button>
+        </nav>
+        <div class="sidebar-note">
+          <span>运行方式</span>
+          <code>npm start</code>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">真实公开数据 · 本地可运行</p>
+            <h2 id="viewTitle">项目总览</h2>
+          </div>
+          <div class="status-pill">
+            <span class="live-dot"></span>
+            <span id="statusText">数据已加载</span>
+          </div>
+        </header>
+
+        <section class="view active" id="overview">
+          <div class="overview-grid">
+            <article class="project-panel">
+              <div>
+                <p class="eyebrow">项目 01</p>
+                <h3>基于淘宝数据的大数据分析</h3>
+                <p>覆盖离线 ETL、行为漏斗、用户分层、实时窗口模拟和 BI 大屏。样本来自公开淘宝广告点击与历史行为数据。</p>
+              </div>
+              <div class="flow">
+                <span>Raw</span>
+                <span>Hive/Spark</span>
+                <span>MySQL</span>
+                <span>BI</span>
+              </div>
+              <button class="inline-button" data-jump="taobao">查看项目</button>
+            </article>
+
+            <article class="project-panel">
+              <div>
+                <p class="eyebrow">项目 02</p>
+                <h3>违约贷款的预测与分析</h3>
+                <p>覆盖数据清洗、特征分析、类别不平衡说明、基线评分模型、风险分层和交互式违约概率试算。</p>
+              </div>
+              <div class="flow">
+                <span>Pandas</span>
+                <span>Feature</span>
+                <span>Score</span>
+                <span>Risk</span>
+              </div>
+              <button class="inline-button" data-jump="credit">查看项目</button>
+            </article>
+          </div>
+
+          <div class="source-grid">
+            <article>
+              <h3>数据来源</h3>
+              <p>电商项目使用 Hugging Face 上的 TaobaoAd_x1 公开样本，信用风险项目使用 UCI Default of Credit Card Clients 数据集镜像。原始文件放在 <code>raw/</code>，聚合结果放在 <code>data/</code>。</p>
+            </article>
+            <article>
+              <h3>交付内容</h3>
+              <p>两个项目都包含可运行页面、真实数据文件、数据处理脚本、截图目录和 README。前端不依赖外部 CDN，启动本地服务即可查看。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="taobao">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Sqoop + Hive + Kafka/Flink + BI</p>
+              <h2>淘宝双十一大数据分析看板</h2>
+            </div>
+            <a id="taobaoSource" class="source-link" href="#" target="_blank" rel="noreferrer">数据源</a>
+          </div>
+          <div class="kpi-grid" id="taobaoKpis"></div>
+          <div class="dashboard-grid two">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>用户行为漏斗</h3>
+                <span>历史行为链聚合</span>
+              </div>
+              <div id="behaviorFunnel" class="bar-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>年龄层点击表现</h3>
+                <span>曝光、点击、购买事件</span>
+              </div>
+              <div id="ageChart" class="chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Top 类目价值指数</h3>
+                <span>按脱敏类目聚合</span>
+              </div>
+              <div id="categoryChart" class="bar-list dense"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>实时窗口模拟</h3>
+                <span>Kafka/Flink 风格滚动窗口</span>
+              </div>
+              <div class="stream-card">
+                <div id="streamMetric" class="stream-metric">等待数据</div>
+                <div id="streamRows" class="stream-rows"></div>
+              </div>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-title">
+              <h3>真实样本预览</h3>
+              <span>脱敏用户、类目、品牌与点击标签</span>
+            </div>
+            <div id="taobaoTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <section class="view" id="credit">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Pandas + Feature Engineering + Risk Model</p>
+              <h2>违约贷款预测与分析看板</h2>
+            </div>
+            <a id="creditSource" class="source-link" href="#" target="_blank" rel="noreferrer">数据源</a>
+          </div>
+          <div class="kpi-grid" id="creditKpis"></div>
+          <div class="dashboard-grid two">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>授信额度分层违约率</h3>
+                <span>真实标签统计</span>
+              </div>
+              <div id="limitChart" class="chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>还款状态风险</h3>
+                <span>PAY_0 分组</span>
+              </div>
+              <div id="payChart" class="bar-list dense"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>特征重要性</h3>
+                <span>与违约标签的相关性</span>
+              </div>
+              <div id="importanceChart" class="bar-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>风险试算器</h3>
+                <span>基于真实数据统计的 scorecard</span>
+              </div>
+              <div id="riskTool" class="risk-tool"></div>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-title">
+              <h3>真实样本预览</h3>
+              <span>UCI 前 12 行核心字段</span>
+            </div>
+            <div id="creditTable" class="table-wrap"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

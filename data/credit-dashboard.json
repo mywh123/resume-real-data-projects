@@ -1,0 +1,398 @@
+{
+  "source": {
+    "name": "UCI Default of Credit Card Clients",
+    "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "mirror": "https://huggingface.co/datasets/scikit-learn/credit-card-clients",
+    "note": "公开真实违约数据，含 30,000 名客户的授信、账单、还款状态与下月违约标签。"
+  },
+  "kpis": [
+    {
+      "label": "样本量",
+      "value": "30,000",
+      "detail": "UCI 真实公开数据"
+    },
+    {
+      "label": "违约率",
+      "value": "22.12%",
+      "detail": "6,636 个违约样本"
+    },
+    {
+      "label": "基线 AUC",
+      "value": 0.706,
+      "detail": "基于相关系数 scorecard 的可运行基线"
+    },
+    {
+      "label": "F1-score",
+      "value": 0.42,
+      "detail": "Precision 0.298 / Recall 0.71"
+    }
+  ],
+  "model": {
+    "threshold": 0.5,
+    "auc": 0.7063,
+    "precision": 0.2985,
+    "recall": 0.7099,
+    "f1": 0.4202,
+    "means": {
+      "LIMIT_BAL": 167484.32266666667,
+      "AGE": 35.4855,
+      "PAY_0": -0.0167,
+      "PAY_2": -0.13376666666666667,
+      "PAY_3": -0.1662,
+      "BILL_AMT1": 51223.3309,
+      "BILL_AMT2": 49179.07516666667,
+      "PAY_AMT1": 5663.5805,
+      "PAY_AMT2": 5921.1635
+    },
+    "stds": {
+      "LIMIT_BAL": 129745.49908814814,
+      "AGE": 9.217750435075429,
+      "PAY_0": 1.1237827978157686,
+      "PAY_2": 1.1971660197685607,
+      "PAY_3": 1.196847620487696,
+      "BILL_AMT1": 73634.63330095845,
+      "BILL_AMT2": 71172.58254316407,
+      "PAY_AMT1": 16563.004297053474,
+      "PAY_AMT2": 23040.486384347998
+    },
+    "weights": {
+      "LIMIT_BAL": -0.1535198763934634,
+      "AGE": 0.013889834301962055,
+      "PAY_0": 0.32479372847861593,
+      "PAY_2": 0.26355120167213386,
+      "PAY_3": 0.23525251372489042,
+      "BILL_AMT1": -0.01964419714321997,
+      "BILL_AMT2": -0.014193218088214877,
+      "PAY_AMT1": -0.07292948777784351,
+      "PAY_AMT2": -0.05857870658290595
+    }
+  },
+  "defaultByLimit": [
+    {
+      "name": "<5万",
+      "total": 4311,
+      "defaultRate": 36.07,
+      "bad": 1555
+    },
+    {
+      "name": "5-10万",
+      "total": 7139,
+      "defaultRate": 26.01,
+      "bad": 1857
+    },
+    {
+      "name": "10-20万",
+      "total": 7400,
+      "defaultRate": 20.77,
+      "bad": 1537
+    },
+    {
+      "name": "20-50万",
+      "total": 10222,
+      "defaultRate": 15.49,
+      "bad": 1583
+    },
+    {
+      "name": "50万+",
+      "total": 928,
+      "defaultRate": 11.21,
+      "bad": 104
+    }
+  ],
+  "defaultByAge": [
+    {
+      "name": "25岁及以下",
+      "total": 3871,
+      "defaultRate": 26.66,
+      "bad": 1032
+    },
+    {
+      "name": "26-34岁",
+      "total": 11825,
+      "defaultRate": 19.78,
+      "bad": 2339
+    },
+    {
+      "name": "35-44岁",
+      "total": 9018,
+      "defaultRate": 21.86,
+      "bad": 1971
+    },
+    {
+      "name": "45-54岁",
+      "total": 4233,
+      "defaultRate": 23.93,
+      "bad": 1013
+    },
+    {
+      "name": "55岁+",
+      "total": 1053,
+      "defaultRate": 26.69,
+      "bad": 281
+    }
+  ],
+  "defaultByPayStatus": [
+    {
+      "name": "PAY_0=-1",
+      "total": 5686,
+      "defaultRate": 16.78,
+      "bad": 954
+    },
+    {
+      "name": "PAY_0=-2",
+      "total": 2759,
+      "defaultRate": 13.23,
+      "bad": 365
+    },
+    {
+      "name": "PAY_0=0",
+      "total": 14737,
+      "defaultRate": 12.81,
+      "bad": 1888
+    },
+    {
+      "name": "PAY_0=1",
+      "total": 3688,
+      "defaultRate": 33.95,
+      "bad": 1252
+    },
+    {
+      "name": "PAY_0=2",
+      "total": 2667,
+      "defaultRate": 69.14,
+      "bad": 1844
+    },
+    {
+      "name": "PAY_0=3",
+      "total": 322,
+      "defaultRate": 75.78,
+      "bad": 244
+    },
+    {
+      "name": "PAY_0=4",
+      "total": 76,
+      "defaultRate": 68.42,
+      "bad": 52
+    },
+    {
+      "name": "PAY_0=5",
+      "total": 26,
+      "defaultRate": 50,
+      "bad": 13
+    },
+    {
+      "name": "PAY_0=6",
+      "total": 11,
+      "defaultRate": 54.55,
+      "bad": 6
+    },
+    {
+      "name": "PAY_0=7",
+      "total": 9,
+      "defaultRate": 77.78,
+      "bad": 7
+    },
+    {
+      "name": "PAY_0=8",
+      "total": 19,
+      "defaultRate": 57.89,
+      "bad": 11
+    }
+  ],
+  "education": [
+    {
+      "name": "教育0",
+      "total": 14,
+      "defaultRate": 0,
+      "bad": 0
+    },
+    {
+      "name": "教育1",
+      "total": 10585,
+      "defaultRate": 19.23,
+      "bad": 2036
+    },
+    {
+      "name": "教育2",
+      "total": 14030,
+      "defaultRate": 23.73,
+      "bad": 3330
+    },
+    {
+      "name": "教育3",
+      "total": 4917,
+      "defaultRate": 25.16,
+      "bad": 1237
+    },
+    {
+      "name": "教育4",
+      "total": 123,
+      "defaultRate": 5.69,
+      "bad": 7
+    },
+    {
+      "name": "教育5",
+      "total": 280,
+      "defaultRate": 6.43,
+      "bad": 18
+    },
+    {
+      "name": "教育6",
+      "total": 51,
+      "defaultRate": 15.69,
+      "bad": 8
+    }
+  ],
+  "importances": [
+    {
+      "name": "PAY_0",
+      "value": 32.48,
+      "direction": "正相关"
+    },
+    {
+      "name": "PAY_2",
+      "value": 26.36,
+      "direction": "正相关"
+    },
+    {
+      "name": "PAY_3",
+      "value": 23.53,
+      "direction": "正相关"
+    },
+    {
+      "name": "LIMIT_BAL",
+      "value": 15.35,
+      "direction": "负相关"
+    },
+    {
+      "name": "PAY_AMT1",
+      "value": 7.29,
+      "direction": "负相关"
+    },
+    {
+      "name": "PAY_AMT2",
+      "value": 5.86,
+      "direction": "负相关"
+    },
+    {
+      "name": "BILL_AMT1",
+      "value": 1.96,
+      "direction": "负相关"
+    },
+    {
+      "name": "BILL_AMT2",
+      "value": 1.42,
+      "direction": "负相关"
+    }
+  ],
+  "rawPreview": [
+    {
+      "id": 1,
+      "limit": 20000,
+      "age": 24,
+      "pay0": 2,
+      "bill": 3913,
+      "paid": 0,
+      "defaulted": 1
+    },
+    {
+      "id": 2,
+      "limit": 120000,
+      "age": 26,
+      "pay0": -1,
+      "bill": 2682,
+      "paid": 0,
+      "defaulted": 1
+    },
+    {
+      "id": 3,
+      "limit": 90000,
+      "age": 34,
+      "pay0": 0,
+      "bill": 29239,
+      "paid": 1518,
+      "defaulted": 0
+    },
+    {
+      "id": 4,
+      "limit": 50000,
+      "age": 37,
+      "pay0": 0,
+      "bill": 46990,
+      "paid": 2000,
+      "defaulted": 0
+    },
+    {
+      "id": 5,
+      "limit": 50000,
+      "age": 57,
+      "pay0": -1,
+      "bill": 8617,
+      "paid": 2000,
+      "defaulted": 0
+    },
+    {
+      "id": 6,
+      "limit": 50000,
+      "age": 37,
+      "pay0": 0,
+      "bill": 64400,
+      "paid": 2500,
+      "defaulted": 0
+    },
+    {
+      "id": 7,
+      "limit": 500000,
+      "age": 29,
+      "pay0": 0,
+      "bill": 367965,
+      "paid": 55000,
+      "defaulted": 0
+    },
+    {
+      "id": 8,
+      "limit": 100000,
+      "age": 23,
+      "pay0": 0,
+      "bill": 11876,
+      "paid": 380,
+      "defaulted": 0
+    },
+    {
+      "id": 9,
+      "limit": 140000,
+      "age": 28,
+      "pay0": 0,
+      "bill": 11285,
+      "paid": 3329,
+      "defaulted": 0
+    },
+    {
+      "id": 10,
+      "limit": 20000,
+      "age": 35,
+      "pay0": -2,
+      "bill": 0,
+      "paid": 0,
+      "defaulted": 0
+    },
+    {
+      "id": 11,
+      "limit": 200000,
+      "age": 34,
+      "pay0": 0,
+      "bill": 11073,
+      "paid": 2306,
+      "defaulted": 0
+    },
+    {
+      "id": 12,
+      "limit": 260000,
+      "age": 51,
+      "pay0": -1,
+      "bill": 12261,
+      "paid": 21818,
+      "defaulted": 0
+    }
+  ]
+}
